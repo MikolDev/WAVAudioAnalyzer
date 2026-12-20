@@ -8,6 +8,7 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     # ---------- Variables ----------
     signal1_path = tk.StringVar()
     signal2_path = tk.StringVar()
+    align = tk.BooleanVar(value=True)
     epsilon = tk.StringVar(value="1e-20")
     nperseg = tk.StringVar(value="4096")
 
@@ -72,27 +73,36 @@ def psd_tab(notebook, import_file, run_psd_analysis):
 
     settings_frame.columnconfigure(1, weight=1)
 
+    ttk.Checkbutton(
+        settings_frame,
+        text="Align signals using cross-correlation",
+        variable=align
+    ).grid(
+        row=3, column=0, columnspan=2,
+        sticky="w", pady=7
+    )
+
     ttk.Label(
         settings_frame,
         text="Epsilon:"
-    ).grid(row=3, column=0, sticky="w", padx=(0, 15), pady=7)
+    ).grid(row=4, column=0, sticky="w", padx=(0, 15), pady=7)
 
     ttk.Entry(
         settings_frame,
         textvariable=epsilon,
         width=18
-    ).grid(row=3, column=1, sticky="w", pady=7)
+    ).grid(row=4, column=1, sticky="w", pady=7)
 
     ttk.Label(
         settings_frame,
         text="Welch segment length (nperseg):"
-    ).grid(row=4, column=0, sticky="w", padx=(0, 15), pady=7)
+    ).grid(row=5, column=0, sticky="w", padx=(0, 15), pady=7)
 
     ttk.Entry(
         settings_frame,
         textvariable=nperseg,
         width=18
-    ).grid(row=4, column=1, sticky="w", pady=7)
+    ).grid(row=5, column=1, sticky="w", pady=7)
 
     # ---------- Analyze button ----------
     ttk.Button(
@@ -101,6 +111,7 @@ def psd_tab(notebook, import_file, run_psd_analysis):
         command=lambda: run_psd_analysis(
             signal1_path,
             signal2_path,
+            align,
             epsilon,
             nperseg
         )

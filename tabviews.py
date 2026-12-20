@@ -48,7 +48,7 @@ def run_gain_analysis(signal1_path, signal2_path, method, align, epsilon, nperse
         messagebox.showerror("Analysis error", str(e))
 
 
-def run_psd_analysis(signal1_path, signal2_path, epsilon, nperseg):
+def run_psd_analysis(signal1_path, signal2_path, align, epsilon, nperseg):
     path1 = signal1_path.get()
     path2 = signal2_path.get()
 
@@ -72,7 +72,7 @@ def run_psd_analysis(signal1_path, signal2_path, epsilon, nperseg):
         if not path2:
             psd.get_psd(path1, epsilon_value, nperseg_value)
         else:
-            psd.get_multi_psd(path1, path2, epsilon_value, nperseg_value)
+            psd.get_multi_psd(path1, path2, align, epsilon_value, nperseg_value)
 
     except Exception as e:
         messagebox.showerror("Analysis error", str(e))

@@ -22,6 +22,7 @@ def get_psd(signal1_path,
 
 def get_multi_psd(signal1_path,
                   signal2_path,
+                  align,
                   epsilon,
                   nperseg):
     fs1, signal1 = so.read_file(signal1_path)
@@ -33,6 +34,9 @@ def get_multi_psd(signal1_path,
     so.check_sample_rates(fs1, fs2)
 
     sample_rate = fs1
+
+    if align:
+        signal1, signal2 = so.correlation_align(sample_rate, signal1, signal2)
 
     f1, psd1 = so.get_psd_from_all_channels(signal1, sample_rate, channels1, nperseg)
     f2, psd2 = so.get_psd_from_all_channels(signal2, sample_rate, channels2, nperseg)
