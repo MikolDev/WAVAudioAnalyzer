@@ -131,7 +131,7 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         settings_frame,
         textvariable=nperseg,
         width=18
-    ).grid(row=5, column=1, sticky="w", pady=7)
+    ).grid(row=4, column=1, sticky="w", pady=7)
 
     # ---------- Analyze button ----------
     ttk.Button(

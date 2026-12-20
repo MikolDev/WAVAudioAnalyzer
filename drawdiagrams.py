@@ -100,3 +100,75 @@ def draw_psd_graph(signal, f, limit_f, plot_label, x_label, y_label, title):
     plt.tight_layout()
 
     plt.show()
+
+
+def draw_psd_multi_graph(signal1, signal2, f, limit_f, x_label, y_label, title):
+    mask = f <= limit_f
+
+    f_plot = f[mask]
+    signal1_plot = signal1[mask]
+    signal2_plot = signal2[mask]
+
+    plt.figure(figsize=(12, 5))
+
+    window_size = 5
+
+    signal1_smooth = uniform_filter1d(
+        signal1_plot,
+        size=window_size,
+        mode="nearest"
+    )
+
+    signal2_smooth = uniform_filter1d(
+        signal2_plot,
+        size=window_size,
+        mode="nearest"
+    )
+
+    plt.plot(
+        f_plot,
+        signal1_plot,
+        color="lightblue",
+        alpha=0.6,
+        linewidth=1,
+        label="Pure data 1"
+    )
+
+    plt.plot(
+        f_plot,
+        signal2_plot,
+        color="lightblue",
+        alpha=0.6,
+        linewidth=1,
+        label="Pure data 2"
+    )
+
+    plt.plot(
+        f_plot,
+        signal1_smooth,
+        color="blue",
+        linewidth=1.5,
+        label="PSD 1 smoothed"
+    )
+
+    plt.plot(
+        f_plot,
+        signal2_smooth,
+        color="red",
+        linewidth=1.5,
+        label="PSD 2 smoothed"
+    )
+
+    ax = plt.gca()
+    ax.xaxis.set_major_locator(MultipleLocator(500))
+
+    plt.xlabel(x_label)
+    plt.ylabel(y_label)
+    plt.title(title)
+
+    plt.grid(True, which="both", ls="-", alpha=0.2)
+    plt.legend()
+
+    plt.tight_layout()
+
+    plt.show()

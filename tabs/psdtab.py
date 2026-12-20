@@ -6,7 +6,8 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     tab = ttk.Frame(notebook, padding=20)
 
     # ---------- Variables ----------
-    signal_path = tk.StringVar()
+    signal1_path = tk.StringVar()
+    signal2_path = tk.StringVar()
     epsilon = tk.StringVar(value="1e-20")
     nperseg = tk.StringVar(value="4096")
 
@@ -31,20 +32,37 @@ def psd_tab(notebook, import_file, run_psd_analysis):
 
     ttk.Label(
         files_frame,
-        text="Signal:"
+        text="Signal 1:"
     ).grid(row=0, column=0, sticky="w", padx=(0, 10), pady=5)
 
     ttk.Entry(
         files_frame,
-        textvariable=signal_path,
+        textvariable=signal1_path,
         state="readonly"
     ).grid(row=0, column=1, sticky="ew", pady=5)
 
     ttk.Button(
         files_frame,
         text="Browse...",
-        command=lambda: import_file(signal_path)
+        command=lambda: import_file(signal1_path)
     ).grid(row=0, column=2, padx=(10, 0), pady=5)
+
+    ttk.Label(
+        files_frame,
+        text="Signal 2:"
+    ).grid(row=1, column=0, sticky="w", padx=(0, 10), pady=5)
+
+    ttk.Entry(
+        files_frame,
+        textvariable=signal2_path,
+        state="readonly"
+    ).grid(row=1, column=1, sticky="ew", pady=5)
+
+    ttk.Button(
+        files_frame,
+        text="Browse...",
+        command=lambda: import_file(signal2_path)
+    ).grid(row=1, column=2, padx=(10, 0), pady=5)
 
     # ---------- Analysis settings ----------
     settings_frame = ttk.LabelFrame(
@@ -76,14 +94,15 @@ def psd_tab(notebook, import_file, run_psd_analysis):
         settings_frame,
         textvariable=nperseg,
         width=18
-    ).grid(row=5, column=1, sticky="w", pady=7)
+    ).grid(row=4, column=1, sticky="w", pady=7)
 
     # ---------- Analyze button ----------
     ttk.Button(
         tab,
         text="Analyze",
         command=lambda: run_psd_analysis(
-            signal_path,
+            signal1_path,
+            signal2_path,
             epsilon,
             nperseg
         )

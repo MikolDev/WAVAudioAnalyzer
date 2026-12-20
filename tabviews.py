@@ -48,13 +48,14 @@ def run_gain_analysis(signal1_path, signal2_path, method, align, epsilon, nperse
         messagebox.showerror("Analysis error", str(e))
 
 
-def run_psd_analysis(signal_path, epsilon, nperseg):
-    path = signal_path.get()
+def run_psd_analysis(signal1_path, signal2_path, epsilon, nperseg):
+    path1 = signal1_path.get()
+    path2 = signal2_path.get()
 
-    if not path:
+    if not path1:
         messagebox.showerror(
             "Error",
-            "Please select WAV file."
+            "Please select at least one WAV file."
         )
         return
 
@@ -68,7 +69,10 @@ def run_psd_analysis(signal_path, epsilon, nperseg):
         if nperseg_value < 2:
             raise ValueError("Nperseg must be at least 2.")
 
-        psd.get_psd(path, epsilon_value, nperseg_value)
+        if not path2:
+            psd.get_psd(path1, epsilon_value, nperseg_value)
+        else:
+            psd.get_multi_psd(path1, path2, epsilon_value, nperseg_value)
 
     except Exception as e:
         messagebox.showerror("Analysis error", str(e))
