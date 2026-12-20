@@ -10,7 +10,7 @@ def gain_tab(notebook, import_file, run_gain_analysis):
     signal2_path = tk.StringVar()
 
     method = tk.StringVar(
-        value="Gain based on average PSD from all channels"
+        value="Calculate average PSD across all channels"
     )
     align = tk.BooleanVar(value=True)
     epsilon = tk.StringVar(value="1e-20")
@@ -21,9 +21,18 @@ def gain_tab(notebook, import_file, run_gain_analysis):
 
     ttk.Label(
         tab,
-        text="Gain analysis",
+        text="Average gain analysis",
         font=("Segoe UI", 16, "bold")
-    ).grid(row=0, column=0, sticky="w", pady=(0, 15))
+    ).grid(row=0, column=0, sticky="w")
+
+    ttk.Label(
+        tab,
+        text="Calculates the gain between two multi-channel recordings.\n"
+        "Two averaging methods are available:\n"
+        "1. Calculate the average PSD across all channels for each recording, then calculate the gain.\n"
+        "2. Calculate the gain for each pair of corresponding channels, then average the resulting gains.",
+        font=("Segoe UI", 10)
+    ).grid(row=1, column=0, sticky="w", pady=(0, 15))
 
     # ---------- Input files ----------
     files_frame = ttk.LabelFrame(
@@ -31,7 +40,7 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         text="Input files",
         padding=12
     )
-    files_frame.grid(row=1, column=0, sticky="ew", pady=(0, 12))
+    files_frame.grid(row=2, column=0, sticky="ew", pady=(0, 12))
 
     files_frame.columnconfigure(1, weight=1)
 
@@ -73,20 +82,20 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         text="Analysis settings",
         padding=12
     )
-    settings_frame.grid(row=2, column=0, sticky="ew", pady=(0, 15))
+    settings_frame.grid(row=3, column=0, sticky="ew", pady=(0, 15))
 
     settings_frame.columnconfigure(1, weight=1)
 
     ttk.Label(
         settings_frame,
-        text="Gain calculation method:"
+        text="Averaging method:"
     ).grid(row=0, column=0, sticky="w", padx=(0, 15), pady=7)
 
     method_select = ttk.Combobox(
         settings_frame,
         textvariable=method,
         values=[
-            "Gain based on average PSD from all channels",
+            "Calculate average PSD across all channels",
             "Average gain on corresponding channels"
         ],
         state="readonly",
@@ -94,7 +103,7 @@ def gain_tab(notebook, import_file, run_gain_analysis):
     )
     method_select.grid(row=0, column=1, sticky="ew", pady=7)
 
-    ttk.Label(settings_frame, text="Calculation method does not matter when comparing mono files.").grid(row=1,
+    ttk.Label(settings_frame, text="Averaging method does not matter when comparing mono files.").grid(row=1,
                                                                                                          column=0,
                                                                                                          sticky="w",
                                                                                                          padx=(0, 15),
@@ -143,6 +152,6 @@ def gain_tab(notebook, import_file, run_gain_analysis):
             epsilon,
             nperseg
         )
-    ).grid(row=3, column=0, sticky="e", pady=(5, 0))
+    ).grid(row=4, column=0, sticky="e", pady=(5, 0))
 
     return tab

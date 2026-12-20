@@ -17,9 +17,18 @@ def psd_tab(notebook, import_file, run_psd_analysis):
 
     ttk.Label(
         tab,
-        text="PSD analysis",
+        text="Average PSD analysis",
         font=("Segoe UI", 16, "bold")
-    ).grid(row=0, column=0, sticky="w", pady=(0, 15))
+    ).grid(row=0, column=0, sticky="w")
+
+    ttk.Label(
+        tab,
+        text="Calculates and displays the Power Spectral Density (PSD) of a recording.\n"
+        "The second recording is optional.\n"
+        "If only one recording is provided, its average PSD across all channels is displayed.\n"
+        "If two recordings are provided, their average PSDs are calculated and displayed for comparison.",
+        font=("Segoe UI", 10)
+    ).grid(row=1, column=0, sticky="w", pady=(0, 15))
 
     # ---------- Input files ----------
     files_frame = ttk.LabelFrame(
@@ -27,7 +36,7 @@ def psd_tab(notebook, import_file, run_psd_analysis):
         text="Input files",
         padding=12
     )
-    files_frame.grid(row=1, column=0, sticky="ew", pady=(0, 12))
+    files_frame.grid(row=2, column=0, sticky="ew", pady=(0, 12))
 
     files_frame.columnconfigure(1, weight=1)
 
@@ -69,7 +78,7 @@ def psd_tab(notebook, import_file, run_psd_analysis):
         text="Analysis settings",
         padding=12
     )
-    settings_frame.grid(row=2, column=0, sticky="ew", pady=(0, 15))
+    settings_frame.grid(row=3, column=0, sticky="ew", pady=(0, 15))
 
     settings_frame.columnconfigure(1, weight=1)
 
@@ -115,6 +124,6 @@ def psd_tab(notebook, import_file, run_psd_analysis):
             epsilon,
             nperseg
         )
-    ).grid(row=3, column=0, sticky="e", pady=(5, 0))
+    ).grid(row=4, column=0, sticky="e", pady=(5, 0))
 
     return tab

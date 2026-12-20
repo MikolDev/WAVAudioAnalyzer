@@ -30,7 +30,7 @@ def get_gain(signal1_path,
     f1, psd1 = so.get_psd_from_all_channels(signal1, sample_rate, channels, nperseg)
     _, psd2 = so.get_psd_from_all_channels(signal2, sample_rate, channels, nperseg)
 
-    if method == "Gain based on average PSD from all channels":
+    if method == "Calculate average PSD across all channels":
         psd1_avg = so.calculate_list_mean(psd1)
         psd2_avg = so.calculate_list_mean(psd2)
 
