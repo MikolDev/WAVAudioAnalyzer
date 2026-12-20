@@ -81,3 +81,7 @@ def calculate_gain(psd1, psd2, epsilon):
 
 def normalize(psd, epsilon):
     return np.maximum(psd, epsilon)
+
+
+def convert_to_db(psd):
+    return 10 * np.log10(psd)

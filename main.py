@@ -10,8 +10,8 @@ def main():
     label.pack()
 
     notebook = ttk.Notebook(window)
-    notebook.add(v.get_psd_tab(notebook), text="PSD")
-    notebook.add(v.get_gain_tab(notebook), text="Gain")
+    notebook.add(v.get_psd_tab(notebook), text="Avg PSD")
+    notebook.add(v.get_gain_tab(notebook), text="Avg gain")
     notebook.pack()
 
     window.mainloop()
