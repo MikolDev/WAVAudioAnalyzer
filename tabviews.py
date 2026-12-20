@@ -222,7 +222,7 @@ def get_gain_tab(notebook):
 
 
 def get_psd_tab(notebook):
-    tab = ttk.Frame(notebook)
+    tab = ttk.Frame(notebook, padding=20)
 
     # ---------- Variables ----------
     signal_path = tk.StringVar()

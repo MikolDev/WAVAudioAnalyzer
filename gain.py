@@ -46,4 +46,4 @@ def get_gain(signal1_path,
     else:
         raise ValueError("Unknown gain calculation method.")
 
-    dd.draw_graph(gain, f1, 10000, "Smoothed gain", "Frequency [Hz]", "Gain [dB]", method)
+    dd.draw_gain_graph(gain, f1, 10000, "Smoothed gain", "Frequency [Hz]", "Gain [dB]", method)

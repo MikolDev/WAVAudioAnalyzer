@@ -1,9 +1,10 @@
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
+from scipy.ndimage import uniform_filter1d
 import numpy as np
 
 
-def draw_graph(signal, f, limit_f, plot_label, x_label, y_label, title, align_vertically=False):
+def draw_gain_graph(signal, f, limit_f, plot_label, x_label, y_label, title):
     mask = f <= limit_f
 
     f_plot = f[mask]
@@ -48,11 +49,53 @@ def draw_graph(signal, f, limit_f, plot_label, x_label, y_label, title, align_ve
     plt.grid(True, which="both", ls="-", alpha=0.2)
     plt.legend()
 
-    if align_vertically:
-        plt.ylim(
-            np.min(signal_smooth) - 10,
-            np.max(signal_smooth) + 10
-        )
+    plt.tight_layout()
+
+    plt.show()
+
+
+def draw_psd_graph(signal, f, limit_f, plot_label, x_label, y_label, title):
+    mask = f <= limit_f
+
+    f_plot = f[mask]
+    signal_plot = signal[mask]
+
+    plt.figure(figsize=(12, 5))
+
+    window_size = 5
+
+    signal_smooth = uniform_filter1d(
+        signal_plot,
+        size=window_size,
+        mode="nearest"
+    )
+
+    plt.plot(
+        f_plot,
+        signal_plot,
+        color="lightblue",
+        alpha=0.6,
+        linewidth=1,
+        label="Pure data"
+    )
+
+    plt.plot(
+        f_plot,
+        signal_smooth,
+        color="blue",
+        linewidth=1.5,
+        label=plot_label
+    )
+
+    ax = plt.gca()
+    ax.xaxis.set_major_locator(MultipleLocator(500))
+
+    plt.xlabel(x_label)
+    plt.ylabel(y_label)
+    plt.title(title)
+
+    plt.grid(True, which="both", ls="-", alpha=0.2)
+    plt.legend()
 
     plt.tight_layout()
 

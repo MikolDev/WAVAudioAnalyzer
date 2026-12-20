@@ -15,4 +15,6 @@ def get_psd(signal_path,
 
     psd_avg = so.normalize(psd_avg, epsilon)
 
-    dd.draw_graph(psd_avg, f1, 10000, "PSD smoothed", "Frequency [Hz]", "PSD [Pa²/Hz]", "PSD", False)
+    psd_db = so.convert_to_db(psd_avg)
+
+    dd.draw_psd_graph(psd_db, f1, 10000, "PSD smoothed", "Frequency [Hz]", "PSD [dB/Hz]", "PSD")
