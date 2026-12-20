@@ -38,7 +38,6 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     ttk.Entry(
         files_frame,
         textvariable=signal1_path,
-        state="readonly"
     ).grid(row=0, column=1, sticky="ew", pady=5)
 
     ttk.Button(
@@ -55,7 +54,6 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     ttk.Entry(
         files_frame,
         textvariable=signal2_path,
-        state="readonly"
     ).grid(row=1, column=1, sticky="ew", pady=5)
 
     ttk.Button(
