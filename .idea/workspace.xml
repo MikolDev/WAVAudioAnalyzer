@@ -7,10 +7,6 @@
     <list default="true" id="5744dfe8-5029-49d6-a59e-f224633cef4b" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gain.py" beforeDir="false" afterPath="$PROJECT_DIR$/gain.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tabs/gaintab.py" beforeDir="false" afterPath="$PROJECT_DIR$/tabs/gaintab.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tabs/psdtab.py" beforeDir="false" afterPath="$PROJECT_DIR$/tabs/psdtab.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tabviews.py" beforeDir="false" afterPath="$PROJECT_DIR$/tabviews.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,7 +38,7 @@
     "Python.tabviews.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "multi-channels",
+    "git-widget-placeholder": "psd-channels",
     "last_opened_file_path": "C:/studies/AudioAnalyzer/AudioAnalyzer/main.py"
   }
 }]]></component>
