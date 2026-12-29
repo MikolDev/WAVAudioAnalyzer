@@ -5,19 +5,22 @@ import drawdiagrams as dd
 def get_psd(signal1_path,
             epsilon,
             nperseg,
+            channel,
             min_y=None,
             max_y=None):
     fs, signal = so.read_file(signal1_path)
 
     _, channels = signal.shape
 
-    f1, psd = so.get_psd_from_all_channels(signal, fs, channels, nperseg)
+    if not channel:
+        f1, psd = so.get_psd_from_all_channels(signal, fs, channels, nperseg)
+        psd = so.calculate_list_mean(psd)
+    else:
+        f1, psd = so.get_psd_by_channel(signal, fs, channel, nperseg)
 
-    psd_avg = so.calculate_list_mean(psd)
+    psd = so.normalize(psd, epsilon)
 
-    psd_avg = so.normalize(psd_avg, epsilon)
-
-    psd_db = so.convert_to_db(psd_avg)
+    psd_db = so.convert_to_db(psd)
 
     dd.draw_psd_graph(psd_db, f1, 10000, "PSD smoothed", "Frequency [Hz]", "PSD [dB/Hz]", "PSD", min_y, max_y)
 
@@ -27,6 +30,8 @@ def get_multi_psd(signal1_path,
                   align,
                   epsilon,
                   nperseg,
+                  channel1,
+                  channel2,
                   min_y=None,
                   max_y=None):
     fs1, signal1 = so.read_file(signal1_path)
@@ -42,17 +47,31 @@ def get_multi_psd(signal1_path,
     if align:
         signal1, signal2 = so.correlation_align(sample_rate, signal1, signal2)
 
-    f1, psd1 = so.get_psd_from_all_channels(signal1, sample_rate, channels1, nperseg)
-    f2, psd2 = so.get_psd_from_all_channels(signal2, sample_rate, channels2, nperseg)
+    if channel1 is None:
+        f1, psd1 = so.get_psd_from_all_channels(
+            signal1, sample_rate, channels1, nperseg
+        )
+        psd1 = so.calculate_list_mean(psd1)
+    else:
+        f1, psd1 = so.get_psd_by_channel(
+            signal1, sample_rate, channel1, nperseg
+        )
 
-    psd_avg1 = so.calculate_list_mean(psd1)
-    psd_avg2 = so.calculate_list_mean(psd2)
+    if channel2 is None:
+        f2, psd2 = so.get_psd_from_all_channels(
+            signal2, sample_rate, channels2, nperseg
+        )
+        psd2 = so.calculate_list_mean(psd2)
+    else:
+        f2, psd2 = so.get_psd_by_channel(
+            signal2, sample_rate, channel2, nperseg
+        )
 
-    psd_avg1 = so.normalize(psd_avg1, epsilon)
-    psd_avg2 = so.normalize(psd_avg2, epsilon)
+    psd1 = so.normalize(psd1, epsilon)
+    psd2 = so.normalize(psd2, epsilon)
 
-    psd_db1 = so.convert_to_db(psd_avg1)
-    psd_db2 = so.convert_to_db(psd_avg2)
+    psd_db1 = so.convert_to_db(psd1)
+    psd_db2 = so.convert_to_db(psd2)
 
     dd.draw_psd_multi_graph(psd_db1, psd_db2, f1, 10000, "Frequency [Hz]", "PSD [dB/Hz]", "PSD - average", min_y, max_y)
 

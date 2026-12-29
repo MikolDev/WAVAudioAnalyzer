@@ -3,6 +3,18 @@ from tkinter import ttk
 
 
 def psd_tab(notebook, import_file, run_psd_analysis):
+    def update_signal1_channel_state():
+        if consider_all_channels1.get():
+            signal1_channel_entry.config(state="disabled")
+        else:
+            signal1_channel_entry.config(state="normal")
+
+    def update_signal2_channel_state():
+        if consider_all_channels2.get():
+            signal2_channel_entry.config(state="disabled")
+        else:
+            signal2_channel_entry.config(state="normal")
+
     def update_y_limit_state():
         if auto_y_limit.get():
             min_y_entry.config(state="disabled")
@@ -16,6 +28,12 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     # ---------- Variables ----------
     signal1_path = tk.StringVar()
     signal2_path = tk.StringVar()
+
+    consider_all_channels1 = tk.BooleanVar(value=True)
+    consider_all_channels2 = tk.BooleanVar(value=True)
+    signal1_channel = tk.StringVar()
+    signal2_channel = tk.StringVar()
+
     align = tk.BooleanVar(value=True)
     epsilon = tk.StringVar(value="1e-20")
     nperseg = tk.StringVar(value="4096")
@@ -101,10 +119,12 @@ def psd_tab(notebook, import_file, run_psd_analysis):
 
     settings_frame.columnconfigure(1, weight=1)
 
+    # Signal 1 channel selection
     ttk.Checkbutton(
         settings_frame,
-        text="Align signals using cross-correlation",
-        variable=align
+        text="Consider all channels in signal 1",
+        variable=consider_all_channels1,
+        command=update_signal1_channel_state
     ).grid(
         row=0, column=0, columnspan=2,
         sticky="w", pady=5
@@ -112,25 +132,74 @@ def psd_tab(notebook, import_file, run_psd_analysis):
 
     ttk.Label(
         settings_frame,
-        text="Epsilon:"
+        text="Signal 1 channel:"
     ).grid(row=1, column=0, sticky="w", padx=(0, 8), pady=5)
+
+    signal1_channel_entry = ttk.Entry(
+        settings_frame,
+        textvariable=signal1_channel,
+        width=12,
+        state="disabled"
+    )
+    signal1_channel_entry.grid(row=1, column=1, sticky="w", pady=5)
+
+    # Signal 2 channel selection
+    ttk.Checkbutton(
+        settings_frame,
+        text="Consider all channels in signal 2",
+        variable=consider_all_channels2,
+        command=update_signal2_channel_state
+    ).grid(
+        row=2, column=0, columnspan=2,
+        sticky="w", pady=5
+    )
+
+    ttk.Label(
+        settings_frame,
+        text="Signal 2 channel:"
+    ).grid(row=3, column=0, sticky="w", padx=(0, 8), pady=5)
+
+    signal2_channel_entry = ttk.Entry(
+        settings_frame,
+        textvariable=signal2_channel,
+        width=12,
+        state="disabled"
+    )
+    signal2_channel_entry.grid(row=3, column=1, sticky="w", pady=5)
+
+    # Align signals
+    ttk.Checkbutton(
+        settings_frame,
+        text="Align signals using cross-correlation",
+        variable=align
+    ).grid(
+        row=4, column=0, columnspan=2,
+        sticky="w", pady=5
+    )
+
+    # Epsilon
+    ttk.Label(
+        settings_frame,
+        text="Epsilon:"
+    ).grid(row=5, column=0, sticky="w", padx=(0, 8), pady=5)
 
     ttk.Entry(
         settings_frame,
         textvariable=epsilon,
         width=12
-    ).grid(row=1, column=1, sticky="w", pady=5)
+    ).grid(row=5, column=1, sticky="w", pady=5)
 
+    # Welch segment length
     ttk.Label(
         settings_frame,
         text="Welch segment length (nperseg):"
-    ).grid(row=2, column=0, sticky="w", padx=(0, 8), pady=5)
+    ).grid(row=6, column=0, sticky="w", padx=(0, 8), pady=5)
 
     ttk.Entry(
         settings_frame,
         textvariable=nperseg,
         width=12
-    ).grid(row=2, column=1, sticky="w", pady=5)
+    ).grid(row=6, column=1, sticky="w", pady=5)
 
     # ---------- Graph settings ----------
     graph_frame = ttk.LabelFrame(
@@ -185,6 +254,10 @@ def psd_tab(notebook, import_file, run_psd_analysis):
         command=lambda: run_psd_analysis(
             signal1_path,
             signal2_path,
+            signal1_channel,
+            signal2_channel,
+            consider_all_channels1,
+            consider_all_channels2,
             align,
             epsilon,
             nperseg,
