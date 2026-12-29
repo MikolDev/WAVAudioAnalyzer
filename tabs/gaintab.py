@@ -9,6 +9,9 @@ def gain_tab(notebook, import_file, run_gain_analysis):
     signal1_path = tk.StringVar()
     signal2_path = tk.StringVar()
 
+    signal1_channel = tk.StringVar()
+    signal2_channel = tk.StringVar()
+
     method = tk.StringVar(
         value="Calculate average PSD across all channels"
     )
@@ -109,36 +112,58 @@ def gain_tab(notebook, import_file, run_gain_analysis):
                                                                                                          padx=(0, 15),
                                                                                                          pady=7)
 
+    ttk.Label(
+        settings_frame,
+        text="Signal 1 channel:"
+    ).grid(row=2, column=0, sticky="w", padx=(0, 15), pady=7)
+
+    ttk.Entry(
+        settings_frame,
+        textvariable=signal1_channel,
+        width=18
+    ).grid(row=2, column=1, sticky="w", pady=7)
+
+    ttk.Label(
+        settings_frame,
+        text="Signal 2 channel:"
+    ).grid(row=3, column=0, sticky="w", padx=(0, 15), pady=7)
+
+    ttk.Entry(
+        settings_frame,
+        textvariable=signal2_channel,
+        width=18
+    ).grid(row=3, column=1, sticky="w", pady=7)
+
     ttk.Checkbutton(
         settings_frame,
         text="Align signals using cross-correlation",
         variable=align
     ).grid(
-        row=2, column=0, columnspan=2,
+        row=4, column=0, columnspan=2,
         sticky="w", pady=7
     )
 
     ttk.Label(
         settings_frame,
         text="Epsilon:"
-    ).grid(row=3, column=0, sticky="w", padx=(0, 15), pady=7)
+    ).grid(row=5, column=0, sticky="w", padx=(0, 15), pady=7)
 
     ttk.Entry(
         settings_frame,
         textvariable=epsilon,
         width=18
-    ).grid(row=3, column=1, sticky="w", pady=7)
+    ).grid(row=5, column=1, sticky="w", pady=7)
 
     ttk.Label(
         settings_frame,
         text="Welch segment length (nperseg):"
-    ).grid(row=4, column=0, sticky="w", padx=(0, 15), pady=7)
+    ).grid(row=6, column=0, sticky="w", padx=(0, 15), pady=7)
 
     ttk.Entry(
         settings_frame,
         textvariable=nperseg,
         width=18
-    ).grid(row=4, column=1, sticky="w", pady=7)
+    ).grid(row=6, column=1, sticky="w", pady=7)
 
     # ---------- Analyze button ----------
     ttk.Button(
