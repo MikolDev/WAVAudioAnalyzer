@@ -13,7 +13,19 @@ def import_file(file_path_var):
         raise FileNotFoundError("File not found")
 
 
-def run_gain_analysis(signal1_path, signal2_path, method, align, epsilon, nperseg):
+def run_gain_analysis(
+        signal1_path,
+        signal2_path,
+        channel1,
+        channel2,
+        method,
+        align,
+        epsilon,
+        nperseg,
+        auto_y_limit,
+        min_y,
+        max_y
+):
     path1 = signal1_path.get()
     path2 = signal2_path.get()
 
@@ -27,6 +39,7 @@ def run_gain_analysis(signal1_path, signal2_path, method, align, epsilon, nperse
     try:
         epsilon_value = float(epsilon.get())
         nperseg_value = int(nperseg.get())
+        method_value = method.get()
 
         if epsilon_value <= 0:
             raise ValueError("Epsilon must be greater than zero.")
@@ -34,13 +47,50 @@ def run_gain_analysis(signal1_path, signal2_path, method, align, epsilon, nperse
         if nperseg_value < 2:
             raise ValueError("Nperseg must be at least 2.")
 
+        if auto_y_limit.get():
+            min_y = None
+            max_y = None
+        else:
+            try:
+                min_y = float(min_y.get())
+                max_y = float(max_y.get())
+            except ValueError:
+                raise ValueError("Y limits must be numbers.")
+
+            if min_y >= max_y:
+                raise ValueError("Min Y must be smaller than Max Y.")
+
+        channel1_value = None
+        channel2_value = None
+
+        if method_value == gaintab.Method.MANUAL.value:
+            try:
+                channel1_value = int(channel1.get())
+                channel2_value = int(channel2.get())
+            except ValueError:
+                raise ValueError("Channel numbers must be integers.")
+
+            if channel1_value <= 0:
+                raise ValueError("Channel 1 must be greater than zero.")
+
+            if channel2_value <= 0:
+                raise ValueError("Channel 2 must be greater than zero.")
+
+            ## index instead of order number from 1 not 0
+            channel1_value -= 1
+            channel2_value -= 1
+
         gain.get_gain(
             path1,
             path2,
             align=align.get(),
-            method=method.get(),
+            method=method_value,
             epsilon=epsilon_value,
-            nperseg=nperseg_value
+            nperseg=nperseg_value,
+            signal1_channel=channel1_value,
+            signal2_channel=channel2_value,
+            min_y=min_y,
+            max_y=max_y
         )
 
     except Exception as e:
