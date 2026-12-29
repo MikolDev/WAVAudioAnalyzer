@@ -55,6 +55,14 @@ def correlation_align(sample_rate, signal1, signal2):
 
 
 def estimate_welch_psd(signal, sample_rate, channel, nperseg):
+    channels = signal.shape[1]
+
+    if not 0 <= channel < channels:
+        raise IndexError(
+            f"Invalid channel: {channel + 1}. "
+            f"Available channels: 1-{channels}."
+        )
+
     return welch(signal[:, channel], fs=sample_rate, nperseg=nperseg)
 
 
@@ -66,6 +74,11 @@ def get_psd_from_all_channels(signal, sample_rate, channels, nperseg):
         psd_list.append(psd)
 
     return time_series, psd_list
+
+
+def get_psd_by_channel(signal, sample_rate, channel, nperseg):
+    time_series, psd = estimate_welch_psd(signal, sample_rate, channel, nperseg)
+    return time_series, psd
 
 
 def calculate_list_mean(mean_list):

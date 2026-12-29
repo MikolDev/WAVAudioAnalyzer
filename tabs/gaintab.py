@@ -1,8 +1,23 @@
 import tkinter as tk
 from tkinter import ttk
+from enum import Enum
+
+
+class Method(Enum):
+    AVG_ALL = "Calculate average PSD across all channels"
+    AVG_CORRESPONDING = "Average gain on corresponding channels"
+    MANUAL = "Choose channels manually"
 
 
 def gain_tab(notebook, import_file, run_gain_analysis):
+    def update_channel_state(event=None):
+        if method.get() == Method.MANUAL.value:
+            signal1_channel_entry.config(state="normal")
+            signal2_channel_entry.config(state="normal")
+        else:
+            signal1_channel_entry.config(state="disabled")
+            signal2_channel_entry.config(state="disabled")
+
     tab = ttk.Frame(notebook, padding=20)
 
     # ---------- Variables ----------
@@ -13,7 +28,7 @@ def gain_tab(notebook, import_file, run_gain_analysis):
     signal2_channel = tk.StringVar()
 
     method = tk.StringVar(
-        value="Calculate average PSD across all channels"
+        value=Method.AVG_ALL.value
     )
     align = tk.BooleanVar(value=True)
     epsilon = tk.StringVar(value="1e-20")
@@ -24,7 +39,7 @@ def gain_tab(notebook, import_file, run_gain_analysis):
 
     ttk.Label(
         tab,
-        text="Average gain analysis",
+        text="Gain analysis",
         font=("Segoe UI", 16, "bold")
     ).grid(row=0, column=0, sticky="w")
 
@@ -33,7 +48,9 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         text="Calculates the gain between two multi-channel recordings.\n"
         "Two averaging methods are available:\n"
         "1. Calculate the average PSD across all channels for each recording, then calculate the gain.\n"
-        "2. Calculate the gain for each pair of corresponding channels, then average the resulting gains.",
+        "2. Calculate the gain for each pair of corresponding channels, then average the resulting gains.\n"
+        "Or you can choose the channels for each audio file separately. The gain between 2 selected channels will be "
+             "calculated.",
         font=("Segoe UI", 10)
     ).grid(row=1, column=0, sticky="w", pady=(0, 15))
 
@@ -97,14 +114,13 @@ def gain_tab(notebook, import_file, run_gain_analysis):
     method_select = ttk.Combobox(
         settings_frame,
         textvariable=method,
-        values=[
-            "Calculate average PSD across all channels",
-            "Average gain on corresponding channels"
-        ],
+        values=[m.value for m in Method],
         state="readonly",
         width=45
     )
     method_select.grid(row=0, column=1, sticky="ew", pady=7)
+
+    method_select.bind("<<ComboboxSelected>>", update_channel_state)
 
     ttk.Label(settings_frame, text="Averaging method does not matter when comparing mono files.").grid(row=1,
                                                                                                          column=0,
@@ -117,22 +133,28 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         text="Signal 1 channel:"
     ).grid(row=2, column=0, sticky="w", padx=(0, 15), pady=7)
 
-    ttk.Entry(
+    signal1_channel_entry = ttk.Entry(
         settings_frame,
         textvariable=signal1_channel,
-        width=18
-    ).grid(row=2, column=1, sticky="w", pady=7)
+        width=18,
+        state="disabled"
+    )
+
+    signal1_channel_entry.grid(row=2, column=1, sticky="w", pady=7)
 
     ttk.Label(
         settings_frame,
         text="Signal 2 channel:"
     ).grid(row=3, column=0, sticky="w", padx=(0, 15), pady=7)
 
-    ttk.Entry(
+    signal2_channel_entry = ttk.Entry(
         settings_frame,
         textvariable=signal2_channel,
-        width=18
-    ).grid(row=3, column=1, sticky="w", pady=7)
+        width=18,
+        state="disabled"
+    )
+
+    signal2_channel_entry.grid(row=3, column=1, sticky="w", pady=7)
 
     ttk.Checkbutton(
         settings_frame,
@@ -172,6 +194,8 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         command=lambda: run_gain_analysis(
             signal1_path,
             signal2_path,
+            signal1_channel,
+            signal2_channel,
             method,
             align,
             epsilon,
