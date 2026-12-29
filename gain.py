@@ -10,7 +10,9 @@ def get_gain(signal1_path,
              epsilon,
              nperseg,
              signal1_channel=None,
-             signal2_channel=None
+             signal2_channel=None,
+             min_y=None,
+             max_y=None
              ):
     fs1, signal1 = so.read_file(signal1_path)
     fs2, signal2 = so.read_file(signal2_path)
@@ -57,4 +59,4 @@ def get_gain(signal1_path,
     else:
         raise ValueError("Unknown gain calculation method.")
 
-    dd.draw_gain_graph(gain, f1, 10000, "Smoothed gain", "Frequency [Hz]", "Gain [dB]", method)
+    dd.draw_gain_graph(gain, f1, 10000, "Smoothed gain", "Frequency [Hz]", "Gain [dB]", method, min_y, max_y)

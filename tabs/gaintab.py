@@ -18,6 +18,14 @@ def gain_tab(notebook, import_file, run_gain_analysis):
             signal1_channel_entry.config(state="disabled")
             signal2_channel_entry.config(state="disabled")
 
+    def update_y_limit_state():
+        if auto_y_limit.get():
+            min_y_entry.config(state="disabled")
+            max_y_entry.config(state="disabled")
+        else:
+            min_y_entry.config(state="normal")
+            max_y_entry.config(state="normal")
+
     tab = ttk.Frame(notebook, padding=20)
 
     # ---------- Variables ----------
@@ -33,6 +41,10 @@ def gain_tab(notebook, import_file, run_gain_analysis):
     align = tk.BooleanVar(value=True)
     epsilon = tk.StringVar(value="1e-20")
     nperseg = tk.StringVar(value="4096")
+
+    auto_y_limit = tk.BooleanVar(value=True)
+    min_y = tk.StringVar()
+    max_y = tk.StringVar()
 
     # ---------- Main layout ----------
     tab.columnconfigure(0, weight=1)
@@ -187,6 +199,51 @@ def gain_tab(notebook, import_file, run_gain_analysis):
         width=18
     ).grid(row=6, column=1, sticky="w", pady=7)
 
+    # ---------- Graph settings ----------
+    settings_frame = ttk.LabelFrame(
+        tab,
+        text="Graph settings",
+        padding=12
+    )
+    settings_frame.grid(row=4, column=0, sticky="ew", pady=(0, 15))
+
+    settings_frame.columnconfigure(1, weight=1)
+
+    ttk.Checkbutton(
+        settings_frame,
+        text="Auto Y limit",
+        variable=auto_y_limit,
+        command=lambda: update_y_limit_state()
+    ).grid(row=0, column=0, columnspan=2, sticky="w", pady=7)
+
+    ttk.Label(
+        settings_frame,
+        text="Min Y:"
+    ).grid(row=1, column=0, sticky="w", padx=(0, 15), pady=7)
+
+    min_y_entry = ttk.Entry(
+        settings_frame,
+        textvariable=min_y,
+        width=18,
+        state="disabled"
+    )
+
+    min_y_entry.grid(row=1, column=1, sticky="w", pady=7)
+
+    ttk.Label(
+        settings_frame,
+        text="Max Y:"
+    ).grid(row=2, column=0, sticky="w", padx=(0, 15), pady=7)
+
+    max_y_entry = ttk.Entry(
+        settings_frame,
+        textvariable=max_y,
+        width=18,
+        state="disabled"
+    )
+
+    max_y_entry.grid(row=2, column=1, sticky="w", pady=7)
+
     # ---------- Analyze button ----------
     ttk.Button(
         tab,
@@ -199,8 +256,11 @@ def gain_tab(notebook, import_file, run_gain_analysis):
             method,
             align,
             epsilon,
-            nperseg
+            nperseg,
+            auto_y_limit,
+            min_y,
+            max_y
         )
-    ).grid(row=4, column=0, sticky="e", pady=(5, 0))
+    ).grid(row=5, column=0, sticky="e", pady=(5, 0))
 
     return tab
