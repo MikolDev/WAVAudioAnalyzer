@@ -122,7 +122,7 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     # Signal 1 channel selection
     ttk.Checkbutton(
         settings_frame,
-        text="Consider all channels in signal1",
+        text="Consider all channels in signal 1",
         variable=consider_all_channels1,
         command=update_signal1_channel_state
     ).grid(
@@ -146,7 +146,7 @@ def psd_tab(notebook, import_file, run_psd_analysis):
     # Signal 2 channel selection
     ttk.Checkbutton(
         settings_frame,
-        text="Consider all channels in signal2",
+        text="Consider all channels in signal 2",
         variable=consider_all_channels2,
         command=update_signal2_channel_state
     ).grid(
