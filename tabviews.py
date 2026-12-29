@@ -97,7 +97,18 @@ def run_gain_analysis(
         messagebox.showerror("Analysis error", str(e))
 
 
-def run_psd_analysis(signal1_path, signal2_path, align, epsilon, nperseg, auto_y_limit, min_y, max_y):
+def run_psd_analysis(signal1_path,
+                     signal2_path,
+                     signal1_channel,
+                     signal2_channel,
+                     consider_all_channels1,
+                     consider_all_channels2,
+                     align,
+                     epsilon,
+                     nperseg,
+                     auto_y_limit,
+                     min_y,
+                     max_y):
     path1 = signal1_path.get()
     path2 = signal2_path.get()
 
@@ -111,6 +122,23 @@ def run_psd_analysis(signal1_path, signal2_path, align, epsilon, nperseg, auto_y
     try:
         epsilon_value = float(epsilon.get())
         nperseg_value = int(nperseg.get())
+
+        channel1_value = None
+        channel2_value = None
+
+        if not consider_all_channels1.get():
+            try:
+                channel1_value = int(signal1_channel.get())
+                channel1_value -= 1
+            except ValueError:
+                raise ValueError("Channel 1 must be integer.")
+
+        if not consider_all_channels2.get():
+            try:
+                channel2_value = int(signal2_channel.get())
+                channel2_value -= 1
+            except ValueError:
+                raise ValueError("Channel 2 must be integer.")
 
         if epsilon_value <= 0:
             raise ValueError("Epsilon must be greater than zero.")
@@ -132,9 +160,9 @@ def run_psd_analysis(signal1_path, signal2_path, align, epsilon, nperseg, auto_y
                 raise ValueError("Min Y must be smaller than Max Y.")
 
         if not path2:
-            psd.get_psd(path1, epsilon_value, nperseg_value, min_y, max_y)
+            psd.get_psd(path1, epsilon_value, nperseg_value, channel1_value, min_y, max_y)
         else:
-            psd.get_multi_psd(path1, path2, align, epsilon_value, nperseg_value, min_y, max_y)
+            psd.get_multi_psd(path1, path2, align, epsilon_value, nperseg_value, channel1_value, channel2_value, min_y, max_y)
 
     except Exception as e:
         messagebox.showerror("Analysis error", str(e))
