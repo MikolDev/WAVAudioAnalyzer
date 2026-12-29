@@ -57,7 +57,7 @@ def draw_gain_graph(signal, f, limit_f, plot_label, x_label, y_label, title, min
     plt.show()
 
 
-def draw_psd_graph(signal, f, limit_f, plot_label, x_label, y_label, title):
+def draw_psd_graph(signal, f, limit_f, plot_label, x_label, y_label, title, min_y, max_y):
     mask = f <= limit_f
 
     f_plot = f[mask]
@@ -90,6 +90,9 @@ def draw_psd_graph(signal, f, limit_f, plot_label, x_label, y_label, title):
         label=plot_label
     )
 
+    if min_y is not None and max_y is not None:
+        plt.ylim(min_y, max_y)
+
     ax = plt.gca()
     ax.xaxis.set_major_locator(MultipleLocator(500))
 
@@ -105,7 +108,7 @@ def draw_psd_graph(signal, f, limit_f, plot_label, x_label, y_label, title):
     plt.show()
 
 
-def draw_psd_multi_graph(signal1, signal2, f, limit_f, x_label, y_label, title):
+def draw_psd_multi_graph(signal1, signal2, f, limit_f, x_label, y_label, title, min_y, max_y):
     mask = f <= limit_f
 
     f_plot = f[mask]
@@ -162,6 +165,9 @@ def draw_psd_multi_graph(signal1, signal2, f, limit_f, x_label, y_label, title):
         label="PSD 2 smoothed"
     )
 
+    if min_y is not None and max_y is not None:
+        plt.ylim(min_y, max_y)
+
     ax = plt.gca()
     ax.xaxis.set_major_locator(MultipleLocator(500))
 
@@ -177,7 +183,7 @@ def draw_psd_multi_graph(signal1, signal2, f, limit_f, x_label, y_label, title):
     plt.show()
 
 
-def draw_psd_channels_graph(signals, f, limit_f, x_label, y_label, title):
+def draw_psd_channels_graph(signals, f, limit_f, x_label, y_label, title, min_y, max_y):
     mask = f <= limit_f
 
     f_plot = f[mask]
@@ -205,6 +211,9 @@ def draw_psd_channels_graph(signals, f, limit_f, x_label, y_label, title):
         )
 
         channel_number += 1
+
+    if min_y is not None and max_y is not None:
+        plt.ylim(min_y, max_y)
 
     ax = plt.gca()
     ax.xaxis.set_major_locator(MultipleLocator(500))
