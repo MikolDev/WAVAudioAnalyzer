@@ -1,6 +1,6 @@
 import sharedoperations as so
 import drawdiagrams as dd
-from tabs.gaintab import Method
+from enums import Method
 
 
 def get_gain(signal1_path,
