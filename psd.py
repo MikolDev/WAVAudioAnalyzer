@@ -4,7 +4,9 @@ import drawdiagrams as dd
 
 def get_psd(signal1_path,
             epsilon,
-            nperseg):
+            nperseg,
+            min_y=None,
+            max_y=None):
     fs, signal = so.read_file(signal1_path)
 
     _, channels = signal.shape
@@ -17,14 +19,16 @@ def get_psd(signal1_path,
 
     psd_db = so.convert_to_db(psd_avg)
 
-    dd.draw_psd_graph(psd_db, f1, 10000, "PSD smoothed", "Frequency [Hz]", "PSD [dB/Hz]", "PSD")
+    dd.draw_psd_graph(psd_db, f1, 10000, "PSD smoothed", "Frequency [Hz]", "PSD [dB/Hz]", "PSD", min_y, max_y)
 
 
 def get_multi_psd(signal1_path,
                   signal2_path,
                   align,
                   epsilon,
-                  nperseg):
+                  nperseg,
+                  min_y=None,
+                  max_y=None):
     fs1, signal1 = so.read_file(signal1_path)
     fs2, signal2 = so.read_file(signal2_path)
 
@@ -50,10 +54,10 @@ def get_multi_psd(signal1_path,
     psd_db1 = so.convert_to_db(psd_avg1)
     psd_db2 = so.convert_to_db(psd_avg2)
 
-    dd.draw_psd_multi_graph(psd_db1, psd_db2, f1, 10000, "Frequency [Hz]", "PSD [dB/Hz]", "PSD - average")
+    dd.draw_psd_multi_graph(psd_db1, psd_db2, f1, 10000, "Frequency [Hz]", "PSD [dB/Hz]", "PSD - average", min_y, max_y)
 
 
-def get_psd_channels(signal, epsilon, nperseg):
+def get_psd_channels(signal, epsilon, nperseg, min_y=None, max_y=None):
     fs, signal = so.read_file(signal)
 
     _, channels = signal.shape
@@ -67,4 +71,11 @@ def get_psd_channels(signal, epsilon, nperseg):
         psd_channel = so.convert_to_db(psd_channel)
         psd_channels_db.append(psd_channel)
 
-    dd.draw_psd_channels_graph(psd_channels_db, f1, 10000, "Frequency [Hz", "PSD [dB/Hz]", "PSD - all channels")
+    dd.draw_psd_channels_graph(psd_channels_db,
+                               f1,
+                               10000,
+                               "Frequency [Hz]",
+                               "PSD [dB/Hz]",
+                               "PSD - all channels",
+                               min_y,
+                               max_y)
