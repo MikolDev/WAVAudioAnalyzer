@@ -50,4 +50,21 @@ def get_multi_psd(signal1_path,
     psd_db1 = so.convert_to_db(psd_avg1)
     psd_db2 = so.convert_to_db(psd_avg2)
 
-    dd.draw_psd_multi_graph(psd_db1, psd_db2, f1, 10000, "Frequency [Hz]", "PSD [dB/Hz]", "PSD")
+    dd.draw_psd_multi_graph(psd_db1, psd_db2, f1, 10000, "Frequency [Hz]", "PSD [dB/Hz]", "PSD - average")
+
+
+def get_psd_channels(signal, epsilon, nperseg):
+    fs, signal = so.read_file(signal)
+
+    _, channels = signal.shape
+
+    f1, psd_channels = so.get_psd_from_all_channels(signal, fs, channels, nperseg)
+
+    psd_channels_db = []
+
+    for psd_channel in psd_channels:
+        psd_channel = so.normalize(psd_channel, epsilon)
+        psd_channel = so.convert_to_db(psd_channel)
+        psd_channels_db.append(psd_channel)
+
+    dd.draw_psd_channels_graph(psd_channels_db, f1, 10000, "Frequency [Hz", "PSD [dB/Hz]", "PSD - all channels")
